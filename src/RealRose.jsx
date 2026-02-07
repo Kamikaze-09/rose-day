@@ -3,10 +3,10 @@ import { gsap } from "gsap";
 import "./App.css";
 
 const petalImages = [
-  "/public1/petals1.png",
-  "/public1/petals2.png",
-  "/public1/petals4.png",
-  "/public1/petals5.png",
+  "/petals1.png",
+  "/petals2.png",
+  "/petals4.png",
+  "/petals5.png",
 ];
 
 let activePetals = 0;
@@ -150,7 +150,7 @@ export default function RealRose() {
       <video
         ref={videoRef}
         className="rose-video"
-        src="/public1/rose.mp4"
+        src="/rose.mp4"
         muted
         playsInline
         preload="auto"
