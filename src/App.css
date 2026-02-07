@@ -1,0 +1,166 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   MAIN WRAPPER
+========================= */
+.real-rose {
+  width: 100vw;
+  height: 100vh;
+  background: black;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* =========================
+   FULLSCREEN VIDEO
+========================= */
+.rose-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  /* GPU friendly */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Mobile crop */
+@media (max-width: 768px) {
+  .rose-video {
+    object-position: center top;
+  }
+}
+
+/* =========================
+   FALLING PETALS
+========================= */
+.falling-petal {
+  position: fixed;
+  width: 42px;
+  pointer-events: none;
+  z-index: 5;
+
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* =========================
+   ENDING STACK (TEXT + BUTTON)
+========================= */
+.ending-stack {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  text-align: center;
+  pointer-events: none;
+}
+
+/* =========================
+   FINAL TEXT
+========================= */
+.final-text {
+  color: #f2d6db;
+  font-family: "Playfair Display", serif;
+}
+
+.final-text p {
+  font-size: 1.25rem;
+  opacity: 0.95;
+}
+
+.final-text span {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.05rem;
+  opacity: 0.8;
+}
+
+/* =========================
+   ROSE DAY EXTRA LINE
+========================= */
+.rose-day-text {
+  margin-top: 14px;
+  font-family: "Montserrat", "Arial", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: rgba(242, 214, 219, 0.75);
+  text-transform: uppercase;
+}
+
+/* =========================
+   REPLAY BUTTON
+========================= */
+.replay-btn {
+  pointer-events: auto;
+
+  padding: 10px 32px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #f2d6db;
+
+  font-family: "Playfair Display", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition: all 0.35s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.05);
+}
+
+/* =========================
+   FADE IN ANIMATION
+========================= */
+.fade-in {
+  animation: fadeIn 1.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   MOBILE TEXT SCALING
+========================= */
+@media (max-width: 768px) {
+  .final-text p {
+    font-size: 1.05rem;
+  }
+
+  .final-text span {
+    font-size: 0.95rem;
+  }
+
+  .rose-day-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+}
